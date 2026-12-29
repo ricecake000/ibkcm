@@ -1,0 +1,145 @@
+/* IBK Capital Myanmar (IBKCM) design tokens.
+   Values come from the ibk.co.kr extraction unless marked "derived". */
+
+:root {
+  /* Brand */
+  --ibk-primary: #004CA5;          /* pills, primary buttons */
+  --ibk-deep: #004F9D;             /* quick bar, emphasised headlines */
+  --ibk-accent: #0082C1;           /* card labels, dates, active tab */
+  --ibk-sky: #0095DA;              /* header line start */
+  --ibk-gold: #FFC83D;             /* derived: illustration accent, focus on blue */
+  --ibk-primary-hover: #003E87;    /* derived */
+
+  /* Surfaces */
+  --ibk-surface: #FFFFFF;
+  --ibk-surface-bento: #E9EEF2;
+  --ibk-surface-mega: #F6FAFF;
+  --ibk-surface-hover: #F0F7FF;
+  --ibk-surface-footer: #F8F8F8;
+
+  /* Text */
+  --ibk-text: #333333;
+  --ibk-text-sub: #666666;
+  --ibk-text-muted: #575757;
+  --ibk-text-link: #0F53A8;
+
+  /* Lines */
+  --ibk-line: #F0F0F0;             /* board rows */
+  --ibk-line-soft: #E3E8EC;        /* derived: circles, tables */
+  --ibk-line-control: #C9D2DA;     /* derived: slider buttons, inputs */
+  --ibk-line-footer: #D6E0DF;
+  --ibk-line-select: #BEC9CA;
+  --ibk-line-on-blue: rgba(255, 255, 255, 0.15);
+  --ibk-header-line: linear-gradient(90deg, #0095DA 0%, #0076C0 55%, #004F9D 100%);
+
+  /* Elevation */
+  --ibk-card-shadow: 0 43px 81px rgba(0, 0, 0, 0.08);
+  --ibk-pop-shadow: 0 12px 28px rgba(0, 47, 98, 0.16);   /* derived */
+
+  /* Radii */
+  --ibk-radius-pill: 20px;
+  --ibk-radius-bar: 24px;
+  --ibk-radius-card: 30px;
+  --ibk-radius-featured: 60px 60px 6px 90px;             /* TL TR BR BL */
+  --ibk-radius-activities: 30px 30px 45px 45px;
+  --ibk-radius-field: 8px;                               /* derived */
+
+  /* Section curve: horizontal / vertical radius of the white cut-out */
+  --ibk-curve-x: clamp(88px, 9vw, 190px);
+  --ibk-curve-y: clamp(100px, 10vw, 210px);
+
+  /* Type */
+  /* Reuse the Latin slice even after the Korean faces load. */
+  --ibk-font: 'Noto Sans Variable', 'Noto Sans KR Variable', 'Noto Sans Myanmar',
+    'Apple SD Gothic Neo', 'Malgun Gothic', 'Myanmar Text',
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ibk-fs-hero: 40px;
+  --ibk-fs-eyebrow: 22px;
+  --ibk-fs-title: 24px;
+  --ibk-fs-label: 18px;
+  --ibk-fs-quick: 18px;
+  --ibk-fs-nav: 16px;
+  --ibk-fs-body: 16px;
+  --ibk-fs-small: 14px;
+  --ibk-fs-util: 12px;
+  --ibk-lh-hero: 1.2;
+  --ibk-lh-title: 1.28;
+  --ibk-lh-body: 1.45;
+  --ibk-track-hero: -0.04em;
+  --ibk-track-title: -0.03em;
+
+  /* Layout */
+  --ibk-w-main: 1000px;            /* hero, quick bar, bento, strip */
+  --ibk-w-chrome: 940px;           /* header, mega panel, footer */
+  --ibk-gutter: 12px;              /* minimum side space around both widths */
+  --ibk-gap: 20px;                 /* bento columns and stacks */
+  --ibk-card-pad: 30px;
+  --ibk-header-h: 76px;
+  --ibk-quick-h: 74px;
+  --ibk-quick-over-hero: 40px;
+  --ibk-quick-over-bento: 34px;
+
+  /* Motion */
+  --ibk-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ibk-t-fast: 160ms;
+  --ibk-t-slide: 600ms;
+}
+
+/* Script tuning. Myanmar stacks marks above and below the baseline, so it
+   needs taller lines, no negative tracking and slightly smaller sizes. */
+:root:lang(my) {
+  --ibk-fs-hero: 31px;
+  --ibk-fs-eyebrow: 18px;
+  --ibk-fs-title: 20px;
+  --ibk-fs-label: 16px;
+  --ibk-fs-quick: 15px;
+  --ibk-fs-nav: 13px;
+  --ibk-fs-body: 15px;
+  --ibk-lh-hero: 1.6;
+  --ibk-lh-title: 1.65;
+  --ibk-lh-body: 1.75;
+  --ibk-track-hero: 0;
+  --ibk-track-title: 0;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --ibk-gutter: 24px;
+    --ibk-fs-hero: 32px;
+    --ibk-fs-eyebrow: 18px;
+    --ibk-fs-quick: 16px;
+    --ibk-header-h: 60px;
+  }
+  :root:lang(my) {
+    --ibk-fs-hero: 25px;
+    --ibk-fs-eyebrow: 16px;
+    --ibk-fs-quick: 13px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --ibk-gutter: 15px;
+    --ibk-fs-hero: 25px;
+    --ibk-fs-eyebrow: 16px;
+    --ibk-fs-title: 20px;
+    --ibk-fs-label: 17px;
+    --ibk-fs-quick: 14px;
+    --ibk-fs-body: 15px;
+    --ibk-header-h: 56px;
+    --ibk-quick-over-hero: 20px;
+  }
+  :root:lang(my) {
+    --ibk-fs-hero: 21px;
+    --ibk-fs-title: 18px;
+    --ibk-fs-quick: 12.5px;
+    --ibk-fs-body: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ibk-t-fast: 0ms;
+    --ibk-t-slide: 0ms;
+  }
+}

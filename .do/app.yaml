@@ -1,0 +1,29 @@
+# DigitalOcean App Platform — Static Site ($0 Free Tier)
+# Docs: https://docs.digitalocean.com/products/app-platform/reference/app-spec/
+#
+# 사용 전:
+# DO Networking -> Domains 에 ibkcm.com 을 먼저 추가하고 가비아 네임서버를 연결한 뒤,
+# 아래 domains 블록의 주석을 풀거나 DO 대시보드(Settings -> Domains)에서 도메인을 추가하세요.
+name: ibkcm-demo
+region: sgp
+
+# domains:
+#   - domain: ibkcm.com
+#     type: PRIMARY
+#     zone: ibkcm.com
+#   - domain: www.ibkcm.com
+#     type: ALIAS
+#     zone: ibkcm.com
+
+static_sites:
+  - name: web
+    environment_slug: node-js
+    source_dir: /
+    build_command: npm ci && npm run build
+    output_dir: dist
+    index_document: index.html
+    catchall_document: index.html
+    github:
+      repo: ricecake000/ibkcm
+      branch: main
+      deploy_on_push: true
