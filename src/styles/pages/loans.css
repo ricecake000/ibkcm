@@ -1,0 +1,366 @@
+/* Loan picker */
+.ibk-loan-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+.ibk-loan-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  min-height: 142px;
+  padding: 20px;
+  border: 1px solid var(--ibk-line-soft);
+  border-radius: var(--ibk-radius-card);
+  background: var(--ibk-surface);
+  text-align: left;
+  transition:
+    background var(--ibk-t-fast),
+    border-color var(--ibk-t-fast);
+}
+.ibk-loan-card strong {
+  display: block;
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+:lang(my) .ibk-loan-card strong {
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+.ibk-loan-card:hover {
+  background: var(--ibk-surface-hover);
+}
+.ibk-loan-card[aria-pressed='true'] {
+  border-color: var(--ibk-primary);
+  background: var(--ibk-surface-hover);
+  box-shadow: inset 0 0 0 1px var(--ibk-primary);
+}
+.ibk-loan-card[aria-pressed='true'] strong {
+  color: var(--ibk-primary);
+}
+
+.checklist {
+  counter-reset: item;
+  margin-top: 20px;
+  border-top: 2px solid var(--ibk-deep);
+  font-size: 15px;
+}
+.checklist li {
+  position: relative;
+  padding: 14px 8px 14px 50px;
+  border-bottom: 1px solid var(--ibk-line-soft);
+}
+.checklist li::before {
+  content: counter(item);
+  counter-increment: item;
+  position: absolute;
+  left: 10px;
+  width: 26px;
+  text-align: center;
+  line-height: 26px;
+  color: var(--ibk-primary);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 50%;
+  background: var(--ibk-surface-hover);
+}
+.checklist small {
+  color: var(--ibk-primary);
+}
+.end-link {
+  margin-top: 34px;
+}
+
+/* Calculator */
+.ibk-calc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  gap: 0;
+  margin-top: 0;
+  border-radius: var(--ibk-radius-calc);
+  background: var(--ibk-surface);
+  box-shadow: var(--ibk-card-shadow-flat);
+}
+.ibk-section__title + .ibk-calc {
+  margin-top: 24px;
+}
+.ibk-field,
+.ibk-calc__form {
+  min-width: 0;
+}
+.ibk-calc__form {
+  display: grid;
+  gap: 24px;
+  padding: 40px;
+}
+.ibk-seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  padding: 4px;
+  border-radius: 24px;
+  background: #edf3f8;
+}
+.ibk-seg label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+}
+:lang(my) .ibk-seg label {
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+.ibk-seg input {
+  position: absolute;
+  opacity: 0;
+}
+.ibk-seg label:has(:checked) {
+  background: var(--ibk-primary);
+  color: var(--ibk-surface);
+}
+.ibk-seg label:has(:focus-visible) {
+  outline: 2px solid var(--ibk-primary);
+  outline-offset: 2px;
+}
+.ibk-field__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+}
+.ibk-field__top label,
+.ibk-field legend {
+  font-weight: 600;
+}
+.ibk-field legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+.ibk-field__num {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ibk-text-sub);
+  font-size: 14px;
+}
+.ibk-field__num input {
+  width: 142px;
+  min-height: 42px;
+  padding: 6px 12px;
+  border: 1px solid var(--ibk-line-control);
+  border-radius: var(--ibk-radius-field);
+  color: var(--ibk-text);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ibk-field__num input.is-short {
+  width: 84px;
+}
+.ibk-field__num input:focus {
+  border-color: var(--ibk-primary);
+  outline: 1px solid var(--ibk-primary);
+}
+.ibk-field input[type='range'] {
+  width: 100%;
+  height: 24px;
+  margin: 8px 0 0;
+  accent-color: var(--ibk-primary);
+  cursor: pointer;
+}
+.ibk-field__range {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--ibk-text-sub);
+  font-variant-numeric: tabular-nums;
+}
+.ibk-calc__result {
+  display: flex;
+  flex-direction: column;
+  padding: 40px 36px 36px;
+  border-radius: var(--ibk-radius-calc);
+  background: var(--ibk-deep);
+  color: var(--ibk-surface);
+}
+.ibk-calc__label {
+  font-size: 16px;
+}
+.ibk-calc__main {
+  display: block;
+  margin-top: 4px;
+  font-size: 42px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.ibk-calc__main small {
+  margin-left: 6px;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ibk-calc__result dl {
+  display: grid;
+  flex: 1 0 auto;
+  margin-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 15px;
+}
+.ibk-calc__result dl div {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--ibk-line-on-blue);
+}
+.ibk-calc__result dd {
+  margin-left: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ibk-calc__result .ibk-calc__outcomes {
+  margin-top: 0;
+  border-top: 2px solid rgba(255, 255, 255, 0.65);
+}
+.ibk-calc__net dd {
+  font-size: 20px;
+  font-weight: 700;
+}
+.ibk-calc__net small {
+  font-size: 14px;
+}
+.ibk-calc__result .ibk-pill {
+  margin-top: 28px;
+  border-color: transparent;
+  font-weight: 600;
+}
+.ibk-calc__result .ibk-pill:focus-visible {
+  outline-color: var(--ibk-gold);
+}
+.ibk-calc__note {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #d5e5f5;
+}
+
+/* Repayment schedule */
+
+.ibk-schedule {
+  margin-top: 22px;
+  border: 1px solid var(--ibk-line-soft);
+  border-radius: 24px;
+  background: var(--ibk-surface);
+  overflow: hidden;
+}
+.ibk-schedule summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ibk-schedule summary::-webkit-details-marker {
+  display: none;
+}
+.ibk-schedule summary svg {
+  width: 10px;
+  height: 6px;
+  color: var(--ibk-accent);
+  transition: transform var(--ibk-t-fast);
+}
+.ibk-schedule[open] summary svg {
+  transform: rotate(180deg);
+}
+.ibk-schedule summary:focus-visible {
+  outline-offset: -4px;
+  border-radius: 22px;
+}
+.ibk-schedule .ibk-table {
+  margin-top: 0;
+  border-top-width: 1px;
+}
+
+@media (min-width: 1024px) {
+  .ibk-loan-grid:has(> :nth-child(5):last-child) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .ibk-schedule summary,
+  .ibk-loan-card {
+    padding-left: calc(var(--ibk-inset) - 1px);
+  }
+  .end-link {
+    padding-inline: calc(var(--ibk-inset) - 1px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .ibk-loan-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ibk-loan-grid:has(> :nth-child(5):last-child) li:last-child {
+    grid-column: 1 / -1;
+  }
+  .ibk-calc {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+  .ibk-calc__form {
+    padding: 32px 28px;
+  }
+  .ibk-calc__result {
+    padding: 34px 28px 30px;
+  }
+  .ibk-calc__main {
+    font-size: 29px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ibk-loan-grid {
+    gap: 10px;
+  }
+  .ibk-loan-card {
+    min-height: 0;
+    padding: 16px 14px;
+    border-radius: 24px;
+  }
+  .ibk-loan-card strong {
+    overflow-wrap: anywhere;
+  }
+  #comparison table {
+    min-width: 540px;
+  }
+  .ibk-calc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ibk-calc__form {
+    padding: 28px 20px 32px;
+  }
+  .ibk-calc__result {
+    padding: 30px 24px 28px;
+  }
+  .ibk-seg label {
+    font-size: 14px;
+    padding-inline: 6px;
+  }
+}

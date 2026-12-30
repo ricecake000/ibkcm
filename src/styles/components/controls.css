@@ -1,0 +1,160 @@
+/* Pill button */
+.ibk-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 20px;
+  border: 1px solid var(--ibk-primary);
+  border-radius: var(--ibk-radius-pill);
+  background: var(--ibk-surface);
+  color: var(--ibk-deep);
+  font-size: 15.5px;
+  line-height: 1.3;
+  text-align: center;
+  transition:
+    background var(--ibk-t-fast),
+    color var(--ibk-t-fast);
+}
+.ibk-pill:hover {
+  background: var(--ibk-surface-hover);
+}
+.ibk-pill--solid {
+  background: var(--ibk-primary);
+  color: var(--ibk-surface);
+}
+.ibk-pill--solid:hover {
+  background: var(--ibk-primary-hover);
+}
+:lang(my) .ibk-pill {
+  font-size: 14px;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+/* Slider controller: < 1 / 3 > || */
+.ibk-ctl {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  color: var(--ibk-text-sub);
+  font-size: var(--ibk-fs-small);
+  line-height: 22px;
+}
+.ibk-ctl__btn {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--ibk-line-control);
+  border-radius: 50%;
+  background: var(--ibk-surface);
+  color: var(--ibk-ink-mid);
+  transition:
+    border-color var(--ibk-t-fast),
+    color var(--ibk-t-fast);
+}
+.ibk-ctl__btn::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+} /* 32px hit area */
+.ibk-ctl__btn svg {
+  width: 20px;
+  height: 20px;
+}
+.ibk-ctl__btn:hover {
+  border-color: var(--ibk-primary);
+  color: var(--ibk-primary);
+}
+.ibk-ctl__count {
+  min-width: 48px;
+  text-align: center;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.ibk-ctl__count b {
+  color: var(--ibk-text);
+  font-weight: 500;
+}
+.ibk-ctl__btn--toggle {
+  margin-left: 7px;
+}
+
+/* Search triggers open the dialog. Fields contain an input and an icon. */
+
+.ibk-search {
+  display: flex;
+  border: 1px solid #a9c6dc;
+  border-radius: 2px;
+  background: var(--ibk-surface);
+}
+.ibk-search:focus-within {
+  border-color: var(--ibk-primary);
+  outline: 1px solid var(--ibk-primary);
+}
+.ibk-search svg {
+  width: 15px;
+  height: 15px;
+}
+:lang(my) .ibk-search {
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+.ibk-search--trigger {
+  width: 135px;
+  height: 24px;
+  padding: 0 7px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ibk-text-sub);
+}
+
+.ibk-search--field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 6px 0 16px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 14px;
+}
+.ibk-search--field span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  color: #56636e;
+}
+
+/* Toast */
+
+.ibk-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: var(--ibk-z-toast);
+  max-width: calc(100% - 30px);
+  padding: 13px 22px;
+  border-radius: 22px;
+  background: var(--ibk-navy-dark);
+  color: var(--ibk-surface);
+  font-size: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 10px);
+  transition:
+    opacity var(--ibk-dur-fast),
+    transform var(--ibk-dur-fast),
+    visibility var(--ibk-dur-fast);
+}
+.ibk-toast.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 767px) {
+  .ibk-toast {
+    width: max-content;
+  }
+}

@@ -1,0 +1,157 @@
+/* Section headings and article text */
+
+.ibk-section {
+  padding-top: 64px;
+}
+.ibk-section--last {
+  padding-bottom: 80px;
+}
+.ibk-section[id] {
+  scroll-margin-top: 24px;
+}
+.ibk-section__title {
+  font-size: var(--ibk-fs-section);
+  line-height: var(--ibk-lh-title);
+  letter-spacing: var(--ibk-track-title);
+  color: var(--ibk-ink-heading);
+}
+.ibk-section > :is(.ibk-section__title, .ibk-section__lead),
+.ibk-tables > section > .ibk-section__title {
+  padding-left: var(--ibk-inset);
+}
+.ibk-section__lead {
+  max-width: 640px;
+  margin-top: 6px;
+  color: var(--ibk-text-sub);
+}
+
+.prose {
+  margin-top: 18px;
+  line-height: 1.85;
+  white-space: pre-line;
+  font-style: normal;
+}
+.ibk-section.ibk-wrap > :is(.prose, .count, .letter) {
+  padding-left: var(--ibk-inset);
+}
+
+/* Shared by loans, branch details and job openings */
+
+.ibk-detail-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px 40px;
+  margin-top: 20px;
+  padding: 34px 40px;
+  border-radius: var(--ibk-radius-activities);
+  background: var(--ibk-surface);
+  box-shadow: var(--ibk-card-shadow-flat);
+}
+.ibk-detail-panel h3 {
+  font-size: var(--ibk-fs-subsection);
+  line-height: var(--ibk-lh-title);
+  letter-spacing: var(--ibk-track-title);
+  color: var(--ibk-deep);
+}
+.ibk-detail-panel p {
+  max-width: 640px;
+  margin-top: 8px;
+}
+.ibk-detail-panel ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.ibk-detail-panel li {
+  padding: 4px 13px;
+  border-radius: 14px;
+  background: var(--ibk-surface-hover);
+  font-size: 13.5px;
+  color: #1f4e7d;
+}
+
+/* Tables */
+.ibk-table {
+  margin-top: 20px;
+  border-top: 2px solid var(--ibk-deep);
+  font-size: 15px;
+}
+.ibk-table th,
+.ibk-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--ibk-line-soft);
+  text-align: left;
+  vertical-align: top;
+}
+.ibk-table thead th {
+  background: var(--ibk-surface-mega);
+  font-weight: 600;
+  color: var(--ibk-navy-dark);
+}
+.ibk-table--spec th[scope='row'] {
+  width: 210px;
+  background: var(--ibk-surface-mega);
+  font-weight: 600;
+  color: var(--ibk-navy-dark);
+}
+.ibk-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ibk-tables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+.ibk-tables .ibk-table--spec th[scope='row'] {
+  width: 38%;
+}
+
+/* Horizontal scroll stays inside the table box, never on the page */
+.ibk-scroll {
+  overflow-x: auto;
+}
+.ibk-scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (min-width: 1024px) {
+  .ibk-table th:first-child,
+  .ibk-table td:first-child {
+    padding-left: var(--ibk-inset);
+  }
+}
+
+@media (max-width: 1023px) {
+  .ibk-tables {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ibk-section {
+    padding-top: 46px;
+  }
+  .ibk-detail-panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 22px 28px;
+  }
+  .ibk-tables {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .ibk-table {
+    font-size: 14px;
+  }
+  .ibk-table th,
+  .ibk-table td {
+    padding: 11px 12px;
+  }
+  .ibk-table--spec th[scope='row'],
+  .ibk-tables .ibk-table--spec th[scope='row'] {
+    width: 36%;
+  }
+}

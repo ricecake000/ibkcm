@@ -1,0 +1,179 @@
+/* Company and leadership */
+
+.vision,
+.strategy {
+  display: grid;
+  gap: 20px;
+}
+.vision {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 32px 0 54px;
+}
+.vision > div,
+.strategy section {
+  border-radius: var(--ibk-radius-card);
+  padding: 32px;
+}
+.vision > div {
+  background: var(--ibk-deep);
+  color: var(--ibk-surface);
+}
+.vision > div + div {
+  background: var(--ibk-surface-hover);
+  color: var(--ibk-deep);
+}
+.vision h3 {
+  font-size: 16px;
+  font-weight: 500;
+}
+.vision p {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+.strategy {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 32px 0 0;
+}
+.strategy section {
+  box-shadow: var(--ibk-card-shadow-flat);
+  border: 1px solid var(--ibk-line-soft);
+}
+@media (min-width: 1024px) {
+  .vision > div {
+    padding-inline: var(--ibk-inset);
+  }
+  .strategy section {
+    padding-inline: calc(var(--ibk-inset) - 1px);
+  }
+}
+.strategy h3,
+.timeline h3,
+.confirmation h3 {
+  font-size: var(--ibk-fs-subsection);
+  color: var(--ibk-deep);
+}
+.strategy p {
+  padding-top: 14px;
+}
+.timeline {
+  margin: 30px 0 0 10px;
+  border-left: 2px solid var(--ibk-line-soft);
+}
+.timeline li {
+  position: relative;
+  padding: 0 24px 36px;
+}
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ibk-accent);
+}
+.timeline p {
+  margin-top: 12px;
+}
+.letter {
+  max-width: 800px;
+}
+.letter strong {
+  display: block;
+  margin-top: 32px;
+  color: var(--ibk-deep);
+  text-align: right;
+}
+
+/* Careers and contact */
+
+.job-info,
+.contact-info address {
+  line-height: 1.85;
+  white-space: pre-line;
+  font-style: normal;
+}
+.job-info b,
+.contact-info address a {
+  color: var(--ibk-primary);
+}
+.contact-info address a:hover {
+  text-decoration: underline;
+}
+.contact-info > * + * {
+  margin-top: 24px;
+}
+.map svg {
+  width: 100%;
+  height: auto;
+  border-radius: var(--ibk-radius-card);
+}
+.map figcaption {
+  color: var(--ibk-text-sub);
+  font-size: 14px;
+  margin-top: 16px;
+}
+
+/* Inquiry and application forms */
+
+.demo-form,
+.confirmation {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 32px;
+  border-radius: var(--ibk-radius-card);
+  background: var(--ibk-surface-mega);
+}
+.ibk-modal .demo-form,
+.ibk-modal .confirmation {
+  margin-top: 20px;
+  padding: 20px;
+}
+.demo-form p {
+  color: var(--ibk-text-muted);
+  font-size: 14px;
+}
+.demo-form .form-field {
+  font-weight: 600;
+}
+.form-field label {
+  display: block;
+}
+.demo-form :is(input, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px 14px;
+  border: 1px solid var(--ibk-line-control);
+  border-radius: var(--ibk-radius-field);
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+.demo-form .error {
+  color: var(--ibk-danger);
+}
+.demo-form .field-error {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ibk-danger);
+}
+.demo-form :is(input, select, textarea)[aria-invalid='true'] {
+  border-color: var(--ibk-danger);
+}
+
+@media (max-width: 767px) {
+  .vision,
+  .strategy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .demo-form,
+  .vision > div,
+  .strategy section {
+    padding: 22px;
+  }
+}

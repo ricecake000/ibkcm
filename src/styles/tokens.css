@@ -3,47 +3,61 @@
 
 :root {
   /* Brand */
-  --ibk-primary: #004CA5;          /* pills, primary buttons */
-  --ibk-deep: #004F9D;             /* quick bar, emphasised headlines */
-  --ibk-accent: #0082C1;           /* card labels, dates, active tab */
-  --ibk-sky: #0095DA;              /* header line start */
-  --ibk-gold: #FFC83D;             /* derived: illustration accent, focus on blue */
-  --ibk-primary-hover: #003E87;    /* derived */
+  --ibk-primary: #004ca5; /* pills, primary buttons */
+  --ibk-deep: #004f9d; /* quick bar, emphasised headlines */
+  --ibk-accent: #0082c1; /* card labels, dates, active tab */
+  --ibk-accent-orange: #f58220;
+  --ibk-gold: #ffc83d; /* derived: illustration accent, focus on blue */
+  --ibk-primary-hover: #003e87; /* derived */
 
   /* Surfaces */
-  --ibk-surface: #FFFFFF;
-  --ibk-surface-bento: #E9EEF2;
-  --ibk-surface-mega: #F6FAFF;
-  --ibk-surface-hover: #F0F7FF;
-  --ibk-surface-footer: #F8F8F8;
+  --ibk-surface: #ffffff;
+  --ibk-surface-bento: #e9eef2;
+  --ibk-surface-mega: #f6faff;
+  --ibk-surface-hover: #f0f7ff;
+  --ibk-hover-tint: #e1ecf8;
+  --ibk-surface-footer: #f8f8f8;
 
   /* Text */
   --ibk-text: #333333;
   --ibk-text-sub: #666666;
   --ibk-text-muted: #575757;
-  --ibk-text-link: #0F53A8;
+  --ibk-ink-mid: #444;
+  --ibk-ink-heading: #2a2a2a;
+  --ibk-navy-dark: #1f3a5c;
+  --ibk-danger: #a32b22;
 
   /* Lines */
-  --ibk-line: #F0F0F0;             /* board rows */
-  --ibk-line-soft: #E3E8EC;        /* derived: circles, tables */
-  --ibk-line-control: #C9D2DA;     /* derived: slider buttons, inputs */
-  --ibk-line-footer: #D6E0DF;
-  --ibk-line-select: #BEC9CA;
+  --ibk-line: #f0f0f0; /* board rows */
+  --ibk-line-soft: #e3e8ec; /* derived: circles, tables */
+  --ibk-line-control: #c9d2da; /* derived: slider buttons, inputs */
+  --ibk-line-footer: #d6e0df;
+  --ibk-line-select: #bec9ca;
   --ibk-line-on-blue: rgba(255, 255, 255, 0.15);
-  --ibk-header-line: linear-gradient(90deg, #0095DA 0%, #0076C0 55%, #004F9D 100%);
+  --ibk-grad-header: linear-gradient(90deg, #0095da 0%, #0076c0 55%, #004f9d 100%);
 
   /* Elevation */
   --ibk-card-shadow: 0 43px 81px rgba(0, 0, 0, 0.08);
   --ibk-card-shadow-flat: 0 10px 30px rgba(0, 47, 98, 0.08);
-  --ibk-pop-shadow: 0 12px 28px rgba(0, 47, 98, 0.16);   /* derived */
+  --ibk-pop-shadow: 0 12px 28px rgba(0, 47, 98, 0.16); /* derived */
+
+  /* Stacking order */
+  --ibk-z-skip: 100;
+  --ibk-z-toast: 60;
+  --ibk-z-header: 20;
+  --ibk-z-overlay: 10;
+  --ibk-z-bar: 5;
+  --ibk-z-ctrl: 2;
+  --ibk-z-base: 1;
 
   /* Radii */
   --ibk-radius-pill: 20px;
   --ibk-radius-bar: 24px;
   --ibk-radius-card: 30px;
-  --ibk-radius-featured: 60px 60px 6px 90px;             /* TL TR BR BL */
+  --ibk-radius-featured: 60px 60px 6px 90px; /* TL TR BR BL */
+  --ibk-radius-calc: 60px 60px 6px 60px;
   --ibk-radius-activities: 30px 30px 45px 45px;
-  --ibk-radius-field: 8px;                               /* derived */
+  --ibk-radius-field: 8px; /* derived */
 
   /* Section curve: horizontal / vertical radius of the white cut-out */
   --ibk-curve-x: clamp(88px, 9vw, 190px);
@@ -51,9 +65,9 @@
 
   /* Type */
   /* Reuse the Latin slice even after the Korean faces load. */
-  --ibk-font: 'Noto Sans Variable', 'Noto Sans KR Variable', 'Noto Sans Myanmar',
-    'Apple SD Gothic Neo', 'Malgun Gothic', 'Myanmar Text',
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ibk-font:
+    'Noto Sans Variable', 'Noto Sans KR Variable', 'Noto Sans Myanmar', 'Apple SD Gothic Neo',
+    'Malgun Gothic', 'Myanmar Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --ibk-fs-hero: 40px;
   --ibk-fs-eyebrow: 22px;
   --ibk-fs-section: 26px;
@@ -72,11 +86,11 @@
   --ibk-track-title: -0.03em;
 
   /* Layout */
-  --ibk-w-main: 1000px;            /* hero, quick bar, bento, strip */
-  --ibk-w-chrome: 940px;           /* header, mega panel, footer */
-  --ibk-inset: 30px;               /* main surface to chrome text edge */
-  --ibk-gutter: 12px;              /* minimum side space around both widths */
-  --ibk-gap: 20px;                 /* bento columns and stacks */
+  --ibk-w-main: 1000px; /* hero, quick bar, bento, strip */
+  --ibk-w-chrome: 940px; /* header, mega panel, footer */
+  --ibk-inset: 30px; /* main surface to chrome text edge */
+  --ibk-gutter: 12px; /* minimum side space around both widths */
+  --ibk-gap: 20px; /* bento columns and stacks */
   --ibk-card-pad: 30px;
   --ibk-header-h: 76px;
   --ibk-quick-h: 74px;
@@ -86,6 +100,7 @@
   /* Motion */
   --ibk-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ibk-t-fast: 160ms;
+  --ibk-dur-fast: 200ms; /* toast */
   --ibk-t-slide: 600ms;
 }
 
@@ -130,6 +145,7 @@
 
 @media (max-width: 767px) {
   :root {
+    --ibk-radius-calc: 40px 40px 6px 40px;
     --ibk-gutter: 15px;
     --ibk-fs-section: 21px;
     --ibk-fs-subsection: 18px;
@@ -156,5 +172,6 @@
   :root {
     --ibk-t-fast: 0ms;
     --ibk-t-slide: 0ms;
+    --ibk-dur-fast: 0ms;
   }
 }

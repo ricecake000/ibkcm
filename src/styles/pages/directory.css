@@ -1,0 +1,226 @@
+/* Filters and result counts */
+
+.ibk-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 24px;
+}
+.ibk-filter__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ibk-filter__pills button {
+  min-height: 36px;
+  padding: 5px 15px;
+  border: 1px solid var(--ibk-line-control);
+  border-radius: 18px;
+  background: var(--ibk-surface);
+  font-size: 14px;
+}
+.ibk-filter__pills button:hover {
+  border-color: var(--ibk-primary);
+  color: var(--ibk-primary);
+}
+.ibk-filter__pills [aria-pressed='true'],
+.ibk-filter__pills [aria-pressed='true']:hover {
+  border-color: var(--ibk-primary);
+  background: var(--ibk-primary);
+  color: var(--ibk-surface);
+}
+.ibk-filter .ibk-search--field {
+  width: min(100%, 310px);
+  height: 38px;
+  border-radius: 19px;
+  overflow: hidden;
+}
+.ibk-empty {
+  padding: 34px 18px;
+  border-bottom: 1px solid var(--ibk-line-soft);
+  text-align: center;
+  color: var(--ibk-text-sub);
+}
+.count {
+  color: var(--ibk-text-sub);
+  font-size: 14px;
+  margin-top: 16px;
+}
+
+/* Global search and article directories */
+
+.global-query {
+  margin: 0;
+  position: sticky;
+  top: 0;
+  background: var(--ibk-surface);
+}
+.global-query .ibk-search--field {
+  width: 100%;
+  height: 46px;
+}
+.ibk-modal__body .global-query {
+  margin-top: -1px;
+}
+
+.result-row,
+.directory-row {
+  display: grid;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--ibk-line-soft);
+}
+.result-row {
+  grid-template-columns: 28% 1fr;
+  padding: 12px 6px;
+}
+.directory {
+  border-top: 2px solid var(--ibk-deep);
+  margin-top: 26px;
+}
+.directory-row {
+  grid-template-columns: 31% minmax(0, 1fr) 15px;
+  padding: 19px 12px;
+}
+.directory-row svg {
+  width: 8px;
+  height: 15px;
+}
+.directory-row span,
+.result-row small {
+  color: var(--ibk-primary);
+}
+.directory-row strong,
+.result-row strong {
+  font-weight: 600;
+}
+.directory-row:hover,
+.result-row:hover,
+.offices tbody tr:hover {
+  background: var(--ibk-surface-hover);
+}
+.training-art {
+  width: 100%;
+  height: auto;
+  margin: 14px 0;
+  border-radius: 16px;
+}
+
+/* Branch finder */
+
+.branch-filter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.branch-query {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.branch-query .ibk-search--field {
+  min-width: 0;
+}
+.branch-query .ibk-search--field input {
+  text-overflow: ellipsis;
+}
+.branch-query .count {
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.offices td:lang(my) {
+  line-height: 1.9;
+}
+.offices a,
+.copy-number {
+  color: var(--ibk-primary);
+}
+.offices a:hover,
+.copy-number:hover {
+  text-decoration: underline;
+}
+.copy-number {
+  white-space: nowrap;
+  user-select: text;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.copy-number svg {
+  width: 16px;
+  height: 16px;
+}
+/* The original inline icon used a one-unit stroke in its 20-unit viewBox. */
+#ui-copy > * {
+  stroke-width: 1;
+}
+.office-detail {
+  background: var(--ibk-surface-mega);
+  margin-bottom: 38px;
+  box-shadow: none;
+}
+.office-detail .copy-number {
+  margin-top: 10px;
+}
+
+@media (max-width: 767px) {
+  .ibk-filter .ibk-search--field {
+    width: 100%;
+  }
+  .ibk-filter__pills button {
+    padding-inline: 11px;
+  }
+  .directory-row {
+    grid-template-columns: 1fr 15px;
+    gap: 6px;
+  }
+  .directory-row span {
+    grid-column: 1 / -1;
+    font-size: 13px;
+  }
+
+  .offices,
+  .offices tbody {
+    display: block;
+  }
+  /* Keep column headers available when rows stack. */
+  .offices thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+    margin: -1px;
+    padding: 0;
+  }
+  .offices tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--ibk-line-soft);
+  }
+  .offices :is(th, td) {
+    padding: 5px;
+    border: none;
+  }
+  .offices td:nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 410px) {
+  .branch-query {
+    gap: 8px;
+  }
+  .branch-query .ibk-search--field input {
+    padding-inline: 12px 0;
+  }
+  .branch-query .ibk-search--field span {
+    width: 32px;
+  }
+}

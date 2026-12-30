@@ -1,0 +1,227 @@
+/* Modal dialogs */
+
+dialog {
+  color: inherit;
+}
+dialog::backdrop {
+  background: rgba(10, 32, 58, 0.55);
+}
+.ibk-modal {
+  width: min(560px, 100% - 30px);
+  max-height: min(86dvh, 760px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ibk-radius-card);
+  background: var(--ibk-surface);
+}
+.ibk-modal[open] {
+  display: flex;
+  flex-direction: column;
+  animation: ibk-rise 220ms var(--ibk-ease);
+}
+.ibk-modal__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 26px 18px;
+  border-bottom: 1px solid var(--ibk-line);
+}
+.ibk-modal__head .ibk-ico {
+  width: 32px;
+  height: 32px;
+}
+.ibk-modal__title {
+  font-size: 19px;
+  line-height: var(--ibk-lh-title);
+  letter-spacing: var(--ibk-track-title);
+  color: var(--ibk-deep);
+}
+.ibk-modal__close {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.ibk-modal__close:hover {
+  background: var(--ibk-surface-hover);
+}
+.ibk-modal__close svg {
+  width: 18px;
+  height: 18px;
+}
+.ibk-modal__body {
+  --ibk-fs-subsection: 16px;
+  overflow-y: auto;
+  padding: 20px 26px;
+  font-size: 15px;
+}
+.ibk-modal__body h2 {
+  font-size: 17px;
+}
+.ibk-modal__body h3 {
+  margin: 18px 0 6px;
+  font-size: var(--ibk-fs-subsection);
+  color: var(--ibk-ink-heading);
+}
+:lang(my) .ibk-modal__body {
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+.ibk-modal__call {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--ibk-surface-hover);
+}
+.ibk-modal__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 14px 26px 22px;
+}
+
+.warning {
+  line-height: 1.85;
+  white-space: pre-line;
+  font-style: normal;
+}
+
+@media (max-width: 767px) {
+  .ibk-modal__head {
+    padding: 20px 18px 14px;
+  }
+  .ibk-modal__body {
+    padding: 16px 20px;
+  }
+  .ibk-modal__foot {
+    padding: 12px 20px 18px;
+  }
+}
+
+/* Navigation drawer */
+
+.ibk-drawer {
+  width: min(320px, 88vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--ibk-surface);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ibk-drawer[open] {
+  animation: ibk-slide 260ms var(--ibk-ease);
+}
+@keyframes ibk-slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+.ibk-drawer__in {
+  min-height: 100%;
+} /* so only true backdrop clicks close it */
+.ibk-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 10px 0 20px;
+  border-bottom: 2px solid var(--ibk-deep);
+}
+.ibk-drawer__head button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.ibk-drawer__head svg {
+  width: 20px;
+  height: 20px;
+}
+.ibk-drawer .ibk-lang button {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+.ibk-drawer .ibk-lang button:first-child {
+  padding-left: 0;
+}
+.ibk-drawer__head .ibk-lang button {
+  width: auto;
+}
+
+.ibk-drawer .ibk-search--trigger {
+  width: calc(100% - 40px);
+  padding-inline: 14px;
+  height: 42px;
+  margin: 16px 20px 6px;
+  border-radius: var(--ibk-radius-field);
+}
+.ibk-drawer .ibk-search--trigger svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ibk-drawer__nav > a,
+.ibk-drawer summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--ibk-line);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ibk-drawer summary::-webkit-details-marker {
+  display: none;
+}
+.ibk-drawer summary svg {
+  width: 10px;
+  height: 6px;
+  color: var(--ibk-accent);
+  transition: transform var(--ibk-t-fast);
+}
+.ibk-drawer details[open] summary {
+  color: var(--ibk-primary);
+}
+.ibk-drawer details[open] summary svg {
+  transform: rotate(180deg);
+}
+.ibk-drawer details ul {
+  padding: 8px 0;
+  background: var(--ibk-surface-mega);
+}
+.ibk-drawer details li a {
+  display: block;
+  padding: 9px 28px;
+  font-size: 15px;
+}
+.ibk-drawer__util {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 18px 20px 30px;
+  font-size: 14px;
+  color: var(--ibk-text-sub);
+}
+.ibk-drawer__util button {
+  color: inherit;
+}
+.ibk-drawer :focus-visible {
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ibk-modal[open],
+  .ibk-drawer[open] {
+    animation: none;
+  }
+}
