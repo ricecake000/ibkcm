@@ -12,6 +12,7 @@ html {
 }
 html:has(dialog[open]) {
   overflow: hidden;
+  padding-right: var(--ibk-scrollbar-gap, 0px);
 }
 body,
 h1,

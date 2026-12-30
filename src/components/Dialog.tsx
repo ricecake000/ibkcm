@@ -11,9 +11,20 @@ export function Dialog({ title, close, children, drawer }: DialogProps & { drawe
   useLayoutEffect(() => {
     const node = ref.current
     if (!node) return
+    const root = document.documentElement
+    if (!document.querySelector('dialog[open]')) {
+      const gap = Math.max(0, window.innerWidth - root.clientWidth)
+      if (gap > 0) root.style.setProperty('--ibk-scrollbar-gap', `${gap}px`)
+      else root.style.removeProperty('--ibk-scrollbar-gap')
+    }
     node.showModal()
     node.querySelector<HTMLInputElement>('input[type=search]')?.focus()
-    return () => node.close()
+    return () => {
+      node.close()
+      if (!document.querySelector('dialog[open]')) {
+        root.style.removeProperty('--ibk-scrollbar-gap')
+      }
+    }
   }, [])
   return (
     <dialog
