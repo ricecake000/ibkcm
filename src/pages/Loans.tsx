@@ -83,9 +83,9 @@ export function Calculator({ param }: Route) {
   const result = calculate({ ...values, type, repay })
   const bounds = limits(type)
   const units = { amount: 'MMK', term: t.months, rate: t.annual, fee: t.annual }
-  const summary = [
+  const costs = [
     [t.totalInterest, result.interest], [t.fee, result.feeAmount],
-    [t.saving + ' (' + rules[type].saving + '%)', result.saving], [t.net, result.net], [t.total, result.total]
+    [t.saving + ' (' + rules[type].saving + '%)', result.saving],
   ] as const
   return <>
     <SubHero title={t.commonCalculator} lead={t.calcLead} art={type === "group" ? "art-hl-amount" : "art-hl-term"} />
@@ -133,7 +133,12 @@ export function Calculator({ param }: Route) {
         <div className="ibk-calc__result" aria-live="polite">
           <p className="ibk-calc__label">{repay === 'monthly' ? t.installment : t.maturity}</p>
           <strong className="ibk-calc__main">{money(result.rows[0].payment)}<small>MMK</small></strong>
-          <dl>{summary.map(([label, n]) => <div key={label}><dt>{label}</dt><dd>{money(n)}</dd></div>)}</dl>
+          <dl>{costs.map(([label, n]) => <div key={label}><dt>{label}</dt><dd>{money(n)}</dd></div>)}</dl>
+          <dl className="ibk-calc__outcomes">
+            <div className="ibk-calc__net"><dt>{t.net}</dt><dd>{money(result.net)} <small>MMK</small></dd></div>
+            <div><dt>{t.total}</dt><dd>{money(result.total)}</dd></div>
+          </dl>
+          <a className="ibk-pill" href={link('navBranches')}>{t.commonFinder}</a>
           <p className="ibk-calc__note">{t.estimate}</p>
         </div>
       </div>

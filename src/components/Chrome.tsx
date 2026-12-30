@@ -35,7 +35,7 @@ function Menu({ mobile = false }: { mobile?: boolean }) {
   const groups: [Page | 'services', Links][] = [
     ['navIndividual', products.filter(p => p.type === 'individual').map(p => [p.name[lang], productLink(p)])],
     ['navGroup', products.filter(p => p.type === 'group').map(p => [p.name[lang], productLink(p)])],
-    ['services', [[t.commonCalculator, link('commonCalculator')], [t.quickLocator, link('navBranches')],
+    ['services', [[t.commonCalculator, link('commonCalculator')], [t.navBranches, link('navBranches')],
     [t.aml, link('aml')], [t.archive, link('archive')], [t.utilContact, link('utilContact')]]],
     ['navAbout', [[t.history, link('navAbout')], [t.heritage, link('navAbout', { tab: 'heritage' })],
     [t.ceo, link('navAbout', { tab: 'ceo' })], [t.navCareers, link('navCareers')]]],

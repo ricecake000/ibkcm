@@ -66,7 +66,7 @@ type HeroProps = { title: string, lead: string, art: SymbolId, tabs?: [string, s
 export function SubHero({ title, lead, art, tabs }: HeroProps) {
   const { t } = useApp()
   return <>
-    <nav className="ibk-crumb ibk-wrap"><ol><li><a href={link('home')}>{t.home}</a></li><li aria-current="page">{title}</li></ol></nav>
+    <nav className="ibk-crumb ibk-wrap ibk-wrap--chrome"><ol><li><a href={link('home')}>{t.home}</a></li><li aria-current="page">{title}</li></ol></nav>
     <div className="ibk-subhero"><div className="ibk-wrap ibk-subhero__in">
       <div className="ibk-subhero__text"><h1 className="ibk-subhero__title">{title}</h1>
         <p className="ibk-subhero__lead">{lead}</p>

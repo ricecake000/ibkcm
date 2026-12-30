@@ -63,11 +63,12 @@ function App() {
     const last = previous.current
     previous.current = route
     const section = route.param('section')
-    const anchor = route.page === 'navBranches' && route.param('office') ? 'office' :
-      route.param('product') && route.page !== 'commonCalculator' ? 'detail' :
-        section && ['terms', 'comparison', 'documents'].includes(section) ? section : null
-    if (anchor) document.getElementById(anchor)?.scrollIntoView({ block: 'center' })
-    else if (last?.page !== route.page || last.param('section')) window.scrollTo({ top: 0, behavior: 'instant' })
+    const detail = route.page === 'navBranches' && route.param('office') ? 'office' :
+      route.param('product') && route.page !== 'commonCalculator' ? 'detail' : null
+    if (detail) document.getElementById(detail)?.scrollIntoView({ block: 'center' })
+    else if (section && ['terms', 'comparison', 'documents'].includes(section)) {
+      document.getElementById(section)?.scrollIntoView({ block: 'start' })
+    } else if (last?.page !== route.page || last.param('section')) window.scrollTo({ top: 0, behavior: 'instant' })
   }, [route.hash])
   return <Context.Provider value={{ lang, setLang, open }}>
     <Header page={route.page} />

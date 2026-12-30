@@ -82,11 +82,14 @@ export function Branches({ param }: Route) {
     <SubHero title={t.utilNetwork} lead={t.branchLead} art="art-hero-community" />
     <section className="ibk-wrap ibk-section ibk-section--last">
       <h2 className="ibk-section__title">{t.commonFinder}</h2>
-      <div className="ibk-filter">
+      <div className="ibk-filter branch-filter">
         <Filters options={regions} active={region} select={key => { clearSelection(); select(key) }} counts={found.map(b => b.region)} />
-        <SearchBox label={t.branchSearch} value={q} change={value => { clearSelection(); change(value) }} />
+        <div className="branch-query">
+          <SearchBox label={t.branchSearch} value={q} change={value => { clearSelection(); change(value) }} />
+          <p role="status" className="count">{t.results} ({list.length})</p>
+        </div>
       </div>
-      <p role="status" className="count">{!list.length ? t.empty : t.results + ' (' + list.length + ')'}</p>
+      {!list.length && <p className="ibk-empty">{t.empty}</p>}
       {selected && <div className="ibk-loan-detail office-detail" id="office">
         <div><h3>{selected.name[lang]} · {regions[selected.region][lang]}</h3><p>{selected.address[lang]}</p>{phone(selected)}</div>
         <a className="ibk-pill" href={link('navBranches')}>{t.close}</a>
